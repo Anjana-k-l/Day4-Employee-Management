@@ -1,0 +1,3 @@
+﻿employeeId,fullName,email,mobile,department,designation,employmentType,joiningDate,status
+"EMP001","ANJANA","ANJU@GMAIL.COM","9876789123","IT","Software Developer","Full-time","2026-12-09","Active"
+"emp002","kavya","kavya@gmail.com","9878967898","HR","HR Manager","Full-time","2026-12-01","Active"

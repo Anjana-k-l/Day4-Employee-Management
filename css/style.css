@@ -1,0 +1,583 @@
+
+/* 1. GLOBAL STYLES */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+    color: #1e293b;
+    line-height: 1.5;
+}
+
+   /* 2. HEADER */
+
+
+.topbar {
+    background: #172554;
+    color: white;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.topbar h2 {
+    font-size: 21px;
+}
+
+.topbar p,
+.admin-label {
+    font-size: 13px;
+    color: #cbd5e1;
+}
+
+
+   /* 3. MAIN CONTAINER */
+
+
+.container {
+    max-width: 1500px;
+    margin: 30px auto;
+    padding: 0 24px;
+}
+
+.welcome,
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.welcome {
+    margin-bottom: 24px;
+}
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: #64748b;
+    font-weight: bold;
+}
+
+.welcome h1 {
+    font-size: 29px;
+    color: #172554;
+    margin: 3px 0;
+}
+
+.welcome p:last-child,
+.panel-heading p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+
+   /* 4. BUTTONS */
+
+
+.primary,
+.secondary,
+.text-button,
+.close-btn {
+    border: none;
+    border-radius: 7px;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.primary {
+    background: #2563eb;
+    color: white;
+}
+
+.primary:hover {
+    background: #1d4ed8;
+}
+
+.secondary {
+    background: #e8eef8;
+    color: #1e3a8a;
+}
+
+.text-button {
+    background: transparent;
+    color: #2563eb;
+}
+
+
+   /* 5. DASHBOARD STATISTICS */
+
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.stat-card,
+.panel {
+    background: white;
+    border: 1px solid #e5eaf2;
+    border-radius: 12px;
+    box-shadow: 0 3px 14px rgba(15, 23, 42, 0.04);
+}
+
+.stat-card {
+    padding: 20px;
+}
+
+.stat-card span,
+.stat-card small {
+    display: block;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.stat-card strong {
+    display: block;
+    font-size: 30px;
+    color: #172554;
+    margin: 5px 0;
+}
+
+
+   /* 6. EMPLOYEE TABLE PANEL */
+
+
+.panel {
+    padding: 22px;
+}
+
+.panel-heading {
+    margin-bottom: 20px;
+}
+
+.panel-heading h2 {
+    font-size: 19px;
+}
+
+
+   /* 7. SEARCH AND FILTERS */
+
+
+.toolbar {
+    display: grid;
+    grid-template-columns:
+        minmax(220px, 2fr)
+        repeat(3, minmax(140px, 1fr))
+        auto;
+
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.toolbar input,
+.toolbar select,
+.table-footer select,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+.toolbar input,
+.toolbar select,
+.table-footer select {
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    padding: 10px;
+    background: white;
+    min-width: 0;
+}
+
+
+   /* 8. EMPLOYEE DATA TABLE */
+
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 1250px;
+    font-size: 13px;
+}
+
+th,
+td {
+    text-align: left;
+    padding: 12px 10px;
+    border-bottom: 1px solid #e8edf4;
+    white-space: nowrap;
+}
+
+th {
+    background: #f8fafc;
+    color: #475569;
+    font-size: 12px;
+}
+
+th[data-sort] {
+    cursor: pointer;
+}
+
+/* Sorting arrow */
+
+.sort {
+    border: none;
+    background: none;
+    color: #64748b;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+/* Employee profile */
+
+.avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #dbeafe;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #1d4ed8;
+    font-weight: bold;
+}
+
+
+   /* 9. EMPLOYEE STATUS */
+
+
+.status {
+    padding: 4px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.status.Active {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.status.Inactive {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+
+   /* 10. ACTION BUTTONS */
+
+
+.actions {
+    display: flex;
+    gap: 5px;
+}
+
+.action-btn {
+    border: none;
+    background: #eef2ff;
+    color: #1e40af;
+    border-radius: 5px;
+    padding: 6px 8px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.action-btn.delete {
+    background: #fff1f2;
+    color: #be123c;
+}
+
+
+   /* 11. EMPTY TABLE MESSAGE */
+
+
+.empty-state {
+    text-align: center;
+    padding: 35px;
+    color: #64748b;
+}
+
+.empty-state strong {
+    color: #334155;
+}
+
+
+   /* 12. PAGINATION */
+
+
+.table-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 18px;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.table-footer label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.pagination {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pagination button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+
+   /* 13. EMPLOYEE FORM MODAL */
+
+
+dialog {
+    border: none;
+    border-radius: 14px;
+    padding: 24px;
+
+    width: min(760px, calc(100% - 24px));
+    max-height: 90vh;
+    margin: auto;
+
+    box-shadow: 0 20px 70px #0f172a44;
+}
+
+dialog::backdrop {
+    background: #0f172a99;
+}
+
+.dialog-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.dialog-heading h2 {
+    color: #172554;
+}
+
+.close-btn {
+    font-size: 24px;
+    padding: 2px 9px;
+    background: #f1f5f9;
+}
+
+/* Form layout */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 13px;
+}
+
+.form-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    font-size: 13px;
+    font-weight: bold;
+    color: #334155;
+}
+
+.form-grid input,
+.form-grid select,
+.form-grid textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-weight: normal;
+}
+
+.form-grid .full {
+    grid-column: 1 / -1;
+}
+
+/* Validation message */
+
+.form-error {
+    color: #b91c1c;
+    font-size: 13px;
+    margin-top: 12px;
+    min-height: 18px;
+}
+
+.dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+
+   /* 14. VIEW EMPLOYEE DETAILS */
+
+
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.detail {
+    padding: 10px;
+    background: #f8fafc;
+    border-radius: 7px;
+    overflow-wrap: anywhere;
+}
+
+.detail b {
+    display: block;
+    color: #64748b;
+    font-size: 11px;
+    margin-bottom: 3px;
+}
+
+
+   /* 15. SUCCESS NOTIFICATION */
+
+
+.toast {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+
+    background: #166534;
+    color: white;
+
+    padding: 13px 18px;
+    border-radius: 8px;
+
+    opacity: 0;
+    transform: translateY(10px);
+    transition: 0.2s;
+
+    pointer-events: none;
+    z-index: 5;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+   /* 16. FOOTER */
+
+
+footer {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 12px;
+    padding: 24px;
+}
+
+
+   /* 17. TABLET RESPONSIVENESS */
+
+
+@media (max-width: 900px) {
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .toolbar {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .toolbar input {
+        grid-column: 1 / -1;
+    }
+}
+
+
+   /* 18. MOBILE RESPONSIVENESS */
+
+
+@media (max-width: 600px) {
+
+    .container {
+        padding: 0 12px;
+        margin: 20px auto;
+    }
+
+    .welcome {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .welcome h1 {
+        font-size: 23px;
+    }
+
+    .stats {
+        gap: 9px;
+    }
+
+    .stat-card {
+        padding: 13px;
+    }
+
+    .stat-card strong {
+        font-size: 24px;
+    }
+
+    .panel {
+        padding: 13px;
+    }
+
+    .panel-heading {
+        align-items: flex-start;
+    }
+
+    .toolbar {
+        grid-template-columns: 1fr;
+    }
+
+    .toolbar input {
+        grid-column: auto;
+    }
+
+    .table-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .form-grid,
+    .details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid .full {
+        grid-column: auto;
+    }
+
+    .topbar {
+        padding: 15px 18px;
+    }
+}

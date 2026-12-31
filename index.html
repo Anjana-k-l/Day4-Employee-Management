@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Management | IT Solutions</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div><h2>IT Solutions</h2><p>Employee Management Portal</p></div>
+    <span class="admin-label">Admin Dashboard</span>
+  </header>
+
+  <main class="container">
+    <section class="welcome">
+      <div><p class="eyebrow">OVERVIEW</p><h1>Employee Management</h1><p>Manage employee records, status and department information.</p></div>
+      <button id="addEmployeeBtn" class="primary">＋ Add Employee</button>
+    </section>
+
+    <section class="stats" aria-label="Employee statistics">
+      <article class="stat-card"><span>Total Employees</span><strong id="totalEmployees">0</strong><small>All records</small></article>
+      <article class="stat-card"><span>Active Employees</span><strong id="activeEmployees">0</strong><small>Currently active</small></article>
+      <article class="stat-card"><span>Inactive Employees</span><strong id="inactiveEmployees">0</strong><small>Currently inactive</small></article>
+      <article class="stat-card"><span>Total Departments</span><strong id="totalDepartments">0</strong><small>Departments represented</small></article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading"><div><h2>Employee Directory</h2><p id="recordCount">0 records</p></div><button id="exportBtn" class="secondary">↓ Export CSV</button></div>
+      <div class="toolbar">
+        <input id="searchInput" type="search" placeholder="Search name, ID, email or mobile..." aria-label="Search employees">
+        <select id="departmentFilter" aria-label="Filter by department"><option value="">All Departments</option></select>
+        <select id="typeFilter" aria-label="Filter by employment type"><option value="">All Employment Types</option><option>Full-time</option><option>Part-time</option><option>Contract</option></select>
+        <select id="statusFilter" aria-label="Filter by status"><option value="">All Statuses</option><option>Active</option><option>Inactive</option></select>
+        <button id="clearFiltersBtn" class="text-button">Clear filters</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th data-sort="employeeId">Employee ID <button class="sort">↕</button></th>
+            <th>Profile</th>
+            <th data-sort="fullName">Employee Name <button class="sort">↕</button></th>
+            <th data-sort="email">Email <button class="sort">↕</button></th>
+            <th>Mobile</th>
+            <th data-sort="department">Department <button class="sort">↕</button></th>
+            <th>Designation</th>
+            <th>Employment Type</th>
+            <th data-sort="joiningDate">Date of Joining <button class="sort">↕</button></th>
+            <th data-sort="status">Status <button class="sort">↕</button></th>
+            <th>Actions</th>
+          </tr></thead>
+          <tbody id="employeeTableBody"></tbody>
+        </table>
+      </div>
+      <div id="emptyState" class="empty-state" hidden><strong>No employees found</strong><p>Try changing your search or filters.</p></div>
+      <div class="table-footer">
+        <label>Rows per page
+          <select id="pageSize"><option>5</option><option selected>10</option><option>20</option></select>
+        </label>
+        <span id="pageInfo">Showing 0–0 of 0</span>
+        <div class="pagination"><button id="prevPage" class="secondary">Previous</button><span id="pageNumber">1 / 1</span><button id="nextPage" class="secondary">Next</button></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="employeeDialog">
+    <form id="employeeForm" method="dialog">
+      <div class="dialog-heading"><div><p class="eyebrow">EMPLOYEE RECORD</p><h2 id="dialogTitle">Add Employee</h2></div><button type="button" id="closeDialog" class="close-btn" aria-label="Close">×</button></div>
+      <div class="form-grid">
+        <label>Employee ID *<input id="employeeId" required maxlength="20" placeholder="EMP026"></label>
+        <label>Full Name *<input id="fullName" required minlength="2"></label>
+        <label>Email Address *<input id="email" type="email" required></label>
+        <label>Mobile Number *<input id="mobile" type="tel" pattern="(?:\\+91[- ]?)?[6-9][0-9]{9}" required placeholder="9876543210"></label>
+        <label>Date of Birth *<input id="dob" type="date" required></label>
+        <label>Gender *<select id="gender" required><option value="">Select gender</option><option>Male</option><option>Female</option><option>Other</option></select></label>
+        <label>Department *<select id="department" required><option value="">Select department</option><option>IT</option><option>HR</option><option>Finance</option><option>Marketing</option><option>Sales</option></select></label>
+        <label>Designation *<select id="designation" required><option value="">Select department first</option></select></label>
+        <label>Date of Joining *<input id="joiningDate" type="date" required></label>
+        <label>Employment Type *<select id="employmentType" required><option value="">Select type</option><option>Full-time</option><option>Part-time</option><option>Contract</option></select></label>
+        <label>Country *<select id="country" required><option value="">Select country</option><option>India</option><option>USA</option><option>UK</option></select></label>
+        <label>State *<select id="state" required><option value="">Select country first</option></select></label>
+        <label>City *<select id="city" required><option value="">Select state first</option></select></label>
+        <label>Profile Picture URL (optional)<input id="profilePictureName" type="url" placeholder="https://example.com/photo.jpg"></label>
+        <label class="full">Technical Skills *<input id="skills" required placeholder="HTML, CSS, JavaScript"></label>
+        <label class="full">Address *<textarea id="address" required minlength="10" rows="2"></textarea></label>
+      </div>
+      <p id="formError" class="form-error" role="alert"></p>
+      <div class="dialog-actions"><button type="button" id="cancelDialog" class="secondary">Cancel</button><button type="submit" class="primary">Save Employee</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="viewDialog"><div class="dialog-heading"><h2>Employee Details</h2><button id="closeView" class="close-btn">×</button></div><div id="viewContent" class="details-grid"></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <footer>© 2026 IT Solutions. All Rights Reserved.</footer>
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
